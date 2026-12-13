@@ -1,11 +1,11 @@
-import { videoId, range } from './common.js';
+import { videoSource, range } from './common.js';
 const $ = id => document.getElementById(id);
 const message = $('message');
 $('generator').addEventListener('submit', event => {
   event.preventDefault();
   $('result').hidden = true;
   try {
-    const id = videoId($('video').value);
+    const id = videoSource($('video').value);
     const times = range($('start').value, $('end').value);
     const url = new URL('player.html', location.href);
     url.search = new URLSearchParams({ video: id, start: times.start, end: times.end, loop: $('loop').checked ? '1' : '0', title: $('title').value.trim() });

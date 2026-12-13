@@ -11,3 +11,12 @@ test('interpreta tempos e valida o intervalo', () => {
   for (const value of ['','-1','NaN','1:60','1:02:99','Infinity']) assert.throws(() => seconds(value));
   assert.throws(() => range(30,15)); assert.throws(() => range(30,30));
 });
+
+import { videoSource } from './common.js';
+test('links diretos HTTPS e IDs antigos', () => {
+  const url = 'https://example.org/a.MP4?x=1&y=2';
+  assert.equal(videoSource(url), url);
+  assert.equal(videoSource('https://example.org/a.webm'), 'https://example.org/a.webm');
+  assert.equal(videoSource('abcdefghijk'), 'abcdefghijk');
+  assert.throws(() => videoSource('http://example.org/a.mp4'));
+});
