@@ -6,10 +6,9 @@
   <title>Estudo em loop · Gerador</title><link rel="stylesheet" href="style.css">
 </head>
 <body><main>
-  <header><span class="eyebrow">ESTUDO TÉCNICO / JIU-JITSU</span><h1>Uma técnica.<br>Quantas repetições precisar.</h1><p>Escolha um trecho do YouTube ou de um arquivo MP4/WebM e leve o player para suas anotações no Notion.</p></header>
+  <header><span class="eyebrow">ESTUDO TÉCNICO / JIU-JITSU</span><h1>Uma técnica.<br>Quantas repetições precisar.</h1><p>Escolha um trecho do YouTube e leve o player para suas anotações no Notion.</p></header>
   <form id="generator" class="card">
-    <label for="video">Link do vídeo ou ID do YouTube</label><input id="video" required placeholder="https://www.youtube.com/watch?v=…" autocomplete="off">
-    <p class="hint">Para pausar sem marcas do YouTube, use um link HTTPS direto de um arquivo público MP4 ou WebM.</p>
+    <label for="video">Link ou ID do vídeo</label><input id="video" required placeholder="https://www.youtube.com/watch?v=…" autocomplete="off">
     <label for="title">Nome da técnica <span>(opcional)</span></label><input id="title" maxlength="120" placeholder="Ex.: Knee Cut — controle do quadril">
     <div class="grid"><div><label for="start">Início</label><input id="start" value="0:00" required inputmode="decimal"></div><div><label for="end">Fim</label><input id="end" placeholder="Ex.: 3:10" required inputmode="decimal"></div></div>
     <p class="hint">Use segundos (150), minutos (2:30) ou horas (1:02:30).</p>

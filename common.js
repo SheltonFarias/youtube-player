@@ -31,11 +31,3 @@ export function clock(n) {
   n = Math.floor(n);
   return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 }
-
-export function videoSource(value) {
-  if (/^https:\/\//i.test(value.trim())) {
-    const url = new URL(value.trim());
-    if (!url.username && !url.password && /\.(mp4|webm)$/i.test(url.pathname)) return url.href;
-  }
-  return videoId(value);
-}
