@@ -92,6 +92,16 @@ function prepareCover() {
 }
 
 function loadYoutube() {
+  const sound = document.createElement('button');
+  sound.textContent = 'Ativar som';
+  sound.hidden = true;
+  sound.onclick = () => {
+    player.unMute();
+    sound.hidden = true;
+  };
+  $('pause').after(sound);
+  let starting = true;
+  let retried = false;
   window.onYouTubeIframeAPIReady = () => {
     const mount = document.createElement('div');
     mount.id = 'player';
@@ -113,12 +123,23 @@ function loadYoutube() {
             else { stopped = true; status('Trecho concluído.'); }
           }
           if (event.data === 1) {
+            starting = false;
+            sound.hidden = !player.isMuted();
             if (stopped) restart();
             else status('Reproduzindo. A repetição segue a opção acima.');
           }
         },
         onError: event => { clearInterval(timer); ['play', 'pause', 'restart'].forEach(id => { $(id).disabled = true; }); status(`Não foi possível reproduzir (código ${event.data}). O vídeo pode estar indisponível ou bloquear incorporação. Tente o link do YouTube abaixo.`); },
-        onAutoplayBlocked: () => status('O navegador bloqueou a reprodução. Clique no botão de play do vídeo.')
+        onAutoplayBlocked: () => {
+          if (starting && !retried) {
+            retried = true;
+            player.mute();
+            sound.hidden = false;
+            player.playVideo();
+            return;
+          }
+          status('O navegador bloqueou a reprodução. Clique em Reproduzir trecho.');
+        }
       }
     });
   };
